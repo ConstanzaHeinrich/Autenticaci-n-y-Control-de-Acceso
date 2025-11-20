@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- ✅ CSRF para fetch -->
+  <meta name="csrf-token" content="<%= csrfToken %>" />
+
+  <title>Área Admin</title>
+
+  <!-- ✅ paths de estáticos coherentes con app.use("/public", ...) -->
+  <link rel="stylesheet" href="/public/css/style.css" />
+  <script defer src="/public/js/main.js"></script>
+</head>
+<body>
+  <div class="card" style="max-width:600px; margin:auto; text-align:center;">
+    <h1>👑 Área Admin</h1>
+    <p>Hola, <strong><%= user?.email %></strong> — Rol: <%= user?.role %></p>
+    <p>Solo administradores pueden ver esto.</p>
+
+    <!-- ❌ sin onclick inline; ✅ main.js engancha por id -->
+    <button id="logoutBtn">Cerrar sesión</button>
+
+    <button id="verPerfilBtn" style="margin-top:10px; background:#007bff;">
+      Ir a Perfil
+    </button>
+  </div>
+
+  <div class="actions">
+    <a href="/">← Ir al inicio</a>
+  </div>
+</body>
+</html>

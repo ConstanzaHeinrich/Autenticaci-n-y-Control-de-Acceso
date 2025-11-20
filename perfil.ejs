@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ✅ CSRF TOKEN para fetch -->
+  <meta name="csrf-token" content="<%= csrfToken %>" />
+
+  <title>Perfil</title>
+
+  <!-- ✅ rutas coherentes con app.use("/public", ...) -->
+  <link rel="stylesheet" href="/public/css/style.css" />
+  <script defer src="/public/js/main.js"></script>
+</head>
+<body>
+  <div class="card" style="max-width:600px; margin:auto; text-align:center;">
+    <h1>👤 Perfil</h1>
+    <p><strong>Email:</strong> <%= user?.email %></p>
+    <p><strong>Rol:</strong> <%= user?.role %></p>
+    <p><strong>Modo:</strong> <%= mode %></p>
+
+    <!-- 🔹 Botón para cerrar sesión -->
+    <button id="logoutBtn">Cerrar sesión</button>
+
+    <!-- 🔹 Si es admin, mostrar acceso directo al panel -->
+    <% if (user.role === 'admin') { %>
+      <button id="verAdminBtn" style="margin-top:10px; background:#007bff;">
+        Ir al Panel Admin
+      </button>
+    <% } %>
+
+    <!-- 🔹 Botón para volver al inicio -->
+    <button id="goHomeBtn" style="margin-top:10px; background:#6c757d;">
+      ← Ir al inicio
+    </button>
+  </div>
+
+  <footer style="text-align:center; margin-top:20px;">
+    <p style="font-size:0.9em; color:#888;">
+      Sesión activa protegida con CSRF y cookies seguras.
+    </p>
+  </footer>
+
+</body>
+</html>

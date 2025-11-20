@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 Login & Registro</title>
+
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <link rel="stylesheet" href="/public/css/style.css">
+  <script defer src="/public/js/main.js"></script>
+</head>
+<body>
+  <h1>🔐 Login & Registro</h1>
+
+  <div class="container">
+
+      <!-- Registro -->
+  <div class="card">
+    <h2>📄 Crear Cuenta</h2>
+    <label for="regEmail">Email</label>
+    <input id="regEmail" type="email" placeholder="usuario@ejemplo.com" required>
+
+    <label for="regPassword">Contraseña</label>
+    <input id="regPassword" type="password" placeholder="********" required>
+
+    <label for="regRole">Rol</label>
+    <select id="regRole">
+      <option value="user">Usuario</option>
+      <option value="admin">Administrador</option>
+    </select>
+
+    <button id="registerBtn">Registrar</button>
+    <p id="msg"></p>
+  </div>
+
+
+    <!-- Login -->
+    <div class="card">
+      <h2>🔑 Iniciar Sesión</h2>
+
+      <label>Email</label>
+      <input id="email" type="email" placeholder="email@example.com" autocomplete="email">
+
+      <label>Contraseña</label>
+      <input id="password" type="password" placeholder="******" autocomplete="current-password">
+
+      <div class="mode-options">
+        <label><input type="radio" name="mode" value="cookie"> Cookie (Sesión)</label>
+        <label><input type="radio" name="mode" value="jwt"> JWT (Token)</label>
+      </div>
+
+      <button id="loginBtn" type="button">Iniciar sesión</button>
+
+      <p id="msg"></p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <h3>⚙️ Acciones Rápidas</h3>
+    <button id="verPerfilBtn">Ver Perfil</button>
+    <button id="verAdminBtn">Área Admin</button>
+    <button id="logoutBtn">Cerrar Sesión</button>
+
+    <p class="muted">💡 “Ver Perfil” usa JWT si hay token en localStorage; si no, intenta cookie.</p>
+  </div>
+</body>
+</html>

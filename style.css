@@ -1,0 +1,136 @@
+body {
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 40px;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+}
+
+.container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 2rem;
+  flex: 1;
+  min-width: 350px;
+  transition: 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.card h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+  color: #222;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.mode-options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mode-options label {
+  font-weight: normal;
+  cursor: pointer;
+}
+
+button {
+  margin-top: 16px;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+#msg {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #d9534f;
+  text-align: center;
+}
+
+.actions {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  margin-top: 2rem;
+  padding: 1.5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.actions button {
+  width: auto;
+  margin: 8px;
+  background: #333;
+}
+
+.actions button:hover {
+  background: #555;
+}
+
+.muted {
+  color: #777;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="jwt-token" content="<%= token %>">
+  <meta name="csrf-token" content="<%= csrfToken || '' %>">
+  <title>Sesión JWT</title>
+  <script src="/public/js/main.js" defer></script>
+</head>
+<body>
+  <h1>Bienvenido, <%= email %></h1>
+  <p>Rol: <%= role %></p>
+
+  <button id="verPerfilBtn">Ver perfil</button>
+  <% if (role === 'admin') { %>
+    <button id="verAdminBtn">Panel Admin</button>
+  <% } %>
+  <button id="logoutBtn">Cerrar sesión</button>
+</body>
+</html>
